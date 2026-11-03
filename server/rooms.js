@@ -49,7 +49,9 @@ function buildInitialRoomState(roomCode, hostSocketId) {
         lastTrickWasAce: false,
         lastTrickWasTrumpCutAce: false,
         batterRoundsPlayed: 0,
+        // Defender Opens extend the batter's game; each team's quota is separate.
         openCountForBatter: 0,
+        openCountsByTeam: [0, 0],
 
         // Open mode
         openMode: false,
@@ -111,6 +113,7 @@ function getRoomsDebugSnapshot() {
         currentPlayerIndex: room.currentPlayerIndex,
         batterRoundsPlayed: room.batterRoundsPlayed,
         openCountForBatter: room.openCountForBatter,
+        openCountsByTeam: room.openCountsByTeam,
         scores: room.totalScores,
         createdAt: room.roomCreatedAt instanceof Date ? room.roomCreatedAt.toISOString() : room.roomCreatedAt,
     }));

@@ -8,6 +8,7 @@ function makeRoom() {
         currentTurn: 1,
         currentPlayerIndex: 1,
         openCountForBatter: 0,
+        openCountsByTeam: [0, 0],
         openMode: false,
         doubleOpenMode: false,
         trumpSuit: null,
@@ -82,9 +83,10 @@ describe('openMode', () => {
         expect(res.errorCode).toBe('INVALID_ACTION');
     });
 
-    test('declare_open rejected if openCountForBatter >= 3', () => {
+    test('declare_open rejected if the declaring team has used three Opens', () => {
         const room = makeRoom();
         room.openCountForBatter = 3;
+        room.openCountsByTeam[1] = 3;
         const res = canDeclareOpen(room, 'p1');
         expect(res.valid).toBe(false);
     });

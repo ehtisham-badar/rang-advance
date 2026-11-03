@@ -34,6 +34,7 @@ export function GameScreen() {
     doubleOpenMode,
     openDeclaredByTeam,
     openDeclaredByPlayerId,
+    openCountsByTeam,
     hiddenPile,
     totalScores,
     roundScores,
@@ -101,7 +102,9 @@ export function GameScreen() {
     !openMode &&
     !doubleOpenMode &&
     !trumpRevealed &&
-    myPlayerIndex !== currentBatterIndex;
+    myPlayerIndex !== currentBatterIndex &&
+    me !== undefined &&
+    openCountsByTeam[me.teamIndex] < 3;
 
   const canDeclareDoubleOpenClient =
     serverPhase === "open_window" &&

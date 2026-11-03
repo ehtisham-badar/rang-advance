@@ -66,6 +66,7 @@ function buildState(overrides: Partial<GameState> = {}): GameState {
     openDeclaredByTeam: null,
     openDeclaredByPlayerId: null,
     openCountForBatter: 0,
+    openCountsByTeam: [0, 0],
     consecutiveBowlingWins: 0,
     tossWinnerId: null,
     roundScores: [],

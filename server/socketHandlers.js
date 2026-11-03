@@ -86,6 +86,7 @@ function roomDebugPayload(room) {
         currentPlayerIndex: room.currentPlayerIndex,
         batterRoundsPlayed: room.batterRoundsPlayed,
         openCountForBatter: room.openCountForBatter,
+        openCountsByTeam: room.openCountsByTeam,
         connectedCount: room.players.filter((p) => p.connected).length,
         playerCount: room.players.length,
     };
@@ -204,6 +205,7 @@ function emitGameState(io, room) {
             doubleOpenDeclaredByTeam: room.doubleOpenDeclaredByTeam,
             doubleOpenDeclaredByPlayerId: room.doubleOpenDeclaredByPlayerId,
             openCountForBatter: room.openCountForBatter,
+            openCountsByTeam: room.openCountsByTeam,
             batterRoundsPlayed: room.batterRoundsPlayed,
             pausedForPlayerId: room.pausedForPlayerId || null,
             scores: { team0: room.totalScores[0], team1: room.totalScores[1] },
@@ -357,6 +359,7 @@ function maybeAdvanceToNextRound(io, room) {
     // Next batter anticlockwise.
     room.currentBatterIndex = getNextBatterIndex(room.currentBatterIndex);
     room.openCountForBatter = 0;
+    room.openCountsByTeam = [0, 0];
     room.batterRoundsPlayed = 0;
     room.currentRound = 1;
     dealForRound(room);
@@ -509,6 +512,7 @@ function registerSocketHandlers(io, socket) {
         room.totalScores = [0, 0];
         room.roundScores = [];
         room.openCountForBatter = 0;
+        room.openCountsByTeam = [0, 0];
         room.batterRoundsPlayed = 0;
         room.currentRound = 1;
 

@@ -152,6 +152,7 @@ export interface GameState {
   openDeclaredByTeam: number | null;
   openDeclaredByPlayerId: string | null;
   openCountForBatter: number;
+  openCountsByTeam: [number, number];
   consecutiveBowlingWins: number;
 
   // Toss
@@ -230,6 +231,7 @@ const INITIAL_STATE: GameState = {
   openDeclaredByTeam: null,
   openDeclaredByPlayerId: null,
   openCountForBatter: 0,
+  openCountsByTeam: [0, 0],
   consecutiveBowlingWins: 0,
   tossWinnerId: null,
   roundScores: [],
@@ -299,6 +301,9 @@ function mergeServerState(prev: GameState, data: Partial<GameState> & Record<str
   if (data.openDeclaredByTeam !== undefined) patch.openDeclaredByTeam = data.openDeclaredByTeam;
   if (data.openDeclaredByPlayerId !== undefined) patch.openDeclaredByPlayerId = data.openDeclaredByPlayerId;
   if (data.openCountForBatter !== undefined) patch.openCountForBatter = data.openCountForBatter;
+  if (Array.isArray(data.openCountsByTeam)) {
+    patch.openCountsByTeam = [data.openCountsByTeam[0] ?? 0, data.openCountsByTeam[1] ?? 0];
+  }
   if (data.consecutiveBowlingWins !== undefined) patch.consecutiveBowlingWins = data.consecutiveBowlingWins;
   if (data.tossWinnerId !== undefined) patch.tossWinnerId = data.tossWinnerId;
   if (Array.isArray(data.roundScores)) patch.roundScores = data.roundScores;

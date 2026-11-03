@@ -1,4 +1,4 @@
-import { getBatterTeamIndex, getBowlingTeamIndex } from '../rooms.js';
+import { getBowlingTeamIndex } from '../rooms.js';
 import { resetConsecutiveState } from './turnEngine.js';
 
 function isValidSuit(s) {
@@ -14,7 +14,7 @@ function canDeclareOpen(room, playerId) {
     if (room.trumpRevealed) return { valid: false, errorCode: 'INVALID_ACTION' };
     if (room.currentTurn !== 1) return { valid: false, errorCode: 'INVALID_ACTION' };
     if (player.playerIndex !== room.currentPlayerIndex) return { valid: false, errorCode: 'WRONG_TURN' };
-    if (room.openCountForBatter >= 3) return { valid: false, errorCode: 'INVALID_ACTION' };
+    if (room.openCountsByTeam[player.teamIndex] >= 3) return { valid: false, errorCode: 'INVALID_ACTION' };
     if (player.playerIndex === room.currentBatterIndex) return { valid: false, errorCode: 'INVALID_ACTION' };
 
     // Only before they have thrown their Turn 1 card
@@ -68,8 +68,11 @@ function executeOpen(room, playerId, trumpSuit) {
     room.doubleOpenDeclaredByPlayerId = null;
     room.doubleOpenDeclaredByTeam = null;
 
-    if (decl && decl.teamIndex === getBowlingTeamIndex(room)) {
-        ++room.openCountForBatter;
+    if (decl) {
+        ++room.openCountsByTeam[decl.teamIndex];
+        if (decl.teamIndex === getBowlingTeamIndex(room)) {
+            ++room.openCountForBatter;
+        }
     }
 
     restartRoundFromAlpha(room, playerId);
